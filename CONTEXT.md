@@ -2,37 +2,9 @@
 > Interactive browser tool for drafting a UFRPE course curriculum grid; LC is the default grid
 > goal: none
 
-## Purpose
-Interactive browser tool for drafting a course curriculum grid, driven by MEC requirements. Built for
-Licenciatura em Computação (LC/DC/UFRPE); since the PREG meeting of 2026-10-29 it serves any UFRPE course:
-departments and hour groups are editable, fixed constraints can be disabled, and new ones built.
-Users can move disciplines, change hours, and get real-time constraint feedback.
-
-## Stakeholders
-- Lucas Figueiredo (vice-coordinator, LC/DC/UFRPE) — project lead
-- DC faculty — experimenters
-- MEC compliance — legal source for all constraints
-
-## Source Material
-`academy/administration/coordenacao-lc/novo-ppc-bcc/`
-- `Nova Grade — Licenciatura em Computação.html` — initial visual proposal
-- `restricoes-curriculares-atualizado.md` — legal constraints with citations
-- `Documentos/` — PDFs (CNE/CP 4/2024, CEPE/UFRPE 744/2024, CEPE/UFRPE 924/2025)
-
-## Stack
-No build step. Open `index.html` via a local server.
-On `file://` the edit modals still work (partials injected synchronously via JS).
-The default grade (`grade-curricular.json`) requires HTTP — silently skipped on `file://`.
-
-| Library | Source | Role |
-|---------|--------|------|
-| Alpine.js | CDN (pinned) | Reactive state + templating |
-| SortableJS | CDN (pinned) | Drag-and-drop between period columns |
-| `<dialog>` | Native | Edit and categories modals |
-
-## Deployment
-`ufrpe.pages.dev/montagrade` only (Cloudflare Pages project `ufrpe`, direct upload — a push does NOT update it). GitHub Pages was switched off on 2026-11-23, when the repo `lsfcin/ppc` became `lsfcin/montagrade`.
-Redeploy after each push to `main`: `"$(core/run --python)" academy/administration/ufrpe-sites/publicar.py`. The project also serves `ufrpe.pages.dev/docs` (docs-ufrpe), and a direct upload replaces it whole, so never deploy this folder alone.
+No build step (Alpine.js + SortableJS CDN, native `<dialog>`); HTTP needed for `grade-curricular.json` (skipped on `file://`).
+Deploy to `ufrpe.pages.dev/montagrade` via `"$(core/run --python)" academy/administration/ufrpe-sites/publicar.py` (never upload alone — overwrites `/docs`).
+Tests: `make verify-full` (Node); specs, data model, source material, and deployment details in [SPECS.md](SPECS.md).
 
 <!-- routing:start -->
 ## Routing

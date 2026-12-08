@@ -136,3 +136,18 @@ Name filters match substrings, except a term ending in a number ("Psicologia I")
 A 60h discipline in a 15-week semester → 4h/week.
 Period weekly total = `sum(d.hours for d in period, excluding skipWeekly) / 15`.
 Constraint c7 flags any period exceeding 28h/week (noturno limit).
+
+
+---
+
+## Purpose, Stakeholders & Sources
+
+Interactive browser tool for drafting a course curriculum grid, driven by MEC requirements. Built for Licenciatura em Computação (LC/DC/UFRPE); since the PREG meeting of 2026-10-29 it serves any UFRPE course: departments and hour groups are editable, fixed constraints can be disabled, and new ones built. Users can move disciplines, change hours, and get real-time constraint feedback.
+
+- **Stakeholders:** Lucas Figueiredo (vice-coordinator, LC/DC/UFRPE) — project lead; DC faculty — experimenters; MEC compliance — legal source for all constraints.
+- **Source material:** `academy/administration/coordenacao-lc/novo-ppc-bcc/` (`Nova Grade — Licenciatura em Computação.html` initial visual proposal; `restricoes-curriculares-atualizado.md` legal constraints with citations; `Documentos/` PDFs: CNE/CP 4/2024, CEPE/UFRPE 744/2024, CEPE/UFRPE 924/2025).
+
+## Stack & Deployment
+
+- **Stack:** No build step. Open `index.html` via a local server. On `file://` edit modals still work (partials injected synchronously via JS); `grade-curricular.json` requires HTTP (silently skipped on `file://`). Libraries: Alpine.js (CDN pinned), SortableJS (CDN pinned), `<dialog>` (native).
+- **Deployment:** `ufrpe.pages.dev/montagrade` only (Cloudflare Pages project `ufrpe`, direct upload — a push does NOT update it). GitHub Pages was switched off on 2026-11-23, when `lsfcin/ppc` became `lsfcin/montagrade`. Redeploy after each push to `main`: `"$(core/run --python)" academy/administration/ufrpe-sites/publicar.py`. The project also serves `ufrpe.pages.dev/docs` (docs-ufrpe), and a direct upload replaces it whole, so never deploy this folder alone.
